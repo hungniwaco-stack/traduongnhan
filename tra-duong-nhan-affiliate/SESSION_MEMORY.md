@@ -1,6 +1,6 @@
 ﻿# Session Memory - Tra Duong Nhan Affiliate
 
-Last updated: 2026-07-27
+Last updated: 2026-07-28
 
 ## Canonical Working Location (DO NOT ASK AGAIN)
 - Standalone root (current, confirmed 2026-07-22): `D:\Hungniwaco\CODEX\Tra-duong-nhan`
@@ -60,7 +60,8 @@ Last updated: 2026-07-27
 - `BlogPost` type has optional `updatedAt?: string` field (added 2026-07-22). The 11 original posts have no real known publish date and still fall back to hardcoded `"30/05/2026"` in the article template — don't fabricate individual dates for them; only set `updatedAt` going forward for genuinely new/edited posts.
 - GA4 Measurement ID: `G-7SE02FHN49` (confirmed live and firing 2026-07-22). Because the site is a static export, `NEXT_PUBLIC_GA_ID` must be set as a GitHub Actions repo secret **and** referenced in the workflow's build step (`env: NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}`) — setting only the secret without the workflow `env:` line does nothing, since Next.js inlines `NEXT_PUBLIC_*` vars at build time.
 - Product images: `.jpg` is canonical in `data/site.ts`, `.webp` siblings exist for all 6 and are now actually served via `<picture><source type="image/webp">` in `CardSet.tsx` / `san-pham/[slug]/page.tsx` (previously the `.webp` files existed on disk but nothing referenced them).
-- GSC: property verified for `traduongnhan.shop`; sitemap resubmitted as `/sitemap.xml` on 2026-07-22, 31 URLs discovered successfully (10 static + 6 products + 15 posts).
+- GSC: property verified for `traduongnhan.shop`; sitemap re-read 2026-07-28, **32 URLs** discovered successfully, status "Thành công" — the +1 vs. the previous 31 is the new `/san-pham/` catalog page. GSC picks up sitemap changes within ~1 day of push in practice.
+- There are several **empty, harmless leftover directories** under `app/`: `review/`, `review-tra/`, `giam-stress/`, `healthy-lifestyle/`, `kien-thuc-tra/`, `tra-ngu-ngon/`, and `review/tra-tam-sen-say-kho-giup-ngu-ngon-thanh-nhiet/`. Checked 2026-07-28: none contain a `page.tsx`, so none are real Next.js routes — they don't render, aren't linked anywhere, and aren't a live-site issue. Don't re-investigate these as a potential bug; they're just leftover empty folders from an earlier restructure.
 
 ## Sandbox/Tooling Gotchas (for Claude, not user-facing)
 - `npm run build` hangs indefinitely in the Cowork sandbox because `next/font/google` tries to fetch `fonts.googleapis.com`, which is blocked by the sandbox's network allowlist. Use `node_modules/.bin/tsc --noEmit` (strict mode already on in `tsconfig.json`) to verify changes instead; the real build only needs to succeed on GitHub Actions (which has full network access).
@@ -91,13 +92,31 @@ Last updated: 2026-07-27
 - Conclusion: this is now a real, verified improvement, but further gains from code-only image/CSS work have diminishing returns. The remaining gap is dominated by GitHub Pages network/TTFB overhead under Lighthouse's simulated slow-4G conditions — the same platform limitation already noted in Round 1 for cache headers. The next real lever is infrastructure (Cloudflare or similar CDN in front of GitHub Pages), not more code changes. Real-world users on normal connections almost certainly see meaningfully faster loads than these lab numbers suggest.
 - Don't re-run this same investigation from scratch in a future session — if the user shares another PageSpeed screenshot showing similar orange/needs-improvement Performance with unchanged FCP, this is expected and already diagnosed; only re-investigate if a *new* metric regresses or something qualitatively different shows up (e.g. CLS or TBT getting worse).
 
-## Outstanding Items (as of 2026-07-27, don't re-derive — just pick up)
+## Deadline Plan — 31/7/2026 (set 2026-07-27, tracked via Cowork TaskCreate #11-15)
+User asked for all remaining site work done by **31/7/2026**. Status as of 2026-07-28:
+- ✅ Done: removed 3 unverified homepage testimonials (fake names Lan/Minh/Thảo → honest value props), added `/san-pham/` product catalog page (nav + sitemap + homepage CTA), confirmed live via GSC (32 URLs).
+- ⏳ Still pending (in priority order): (1) Pillar page "Cẩm nang toàn diện" at `/cam-nang-tra-duong-nhan-toan-dien` (~3500 words, the one real content gap left from `cluster-plan.json` — see below), (2) 5 per-category OG images, (3) Cloudflare CDN setup guide for the user (external, needs user's own account/DNS — flagged as the most time-risky item, should start ASAP not on the last day), (4) social media URLs into `Organization.sameAs` schema (blocked on user providing real links, skip if none), (5) final QA/build/report before the 31st.
+- If resuming this plan in a new session, check the Cowork task list first (tasks #11-15) rather than re-deriving from scratch — it already reflects current status.
+
+## Cluster Content Plan — verified against source 2026-07-27/28
+Read the full `D:\Dropbox\...\cluster\cluster-plan.json` (not just the `.md` summary) to confirm exact status: of the 10 planned cluster posts + 1 pillar, **9 posts are done** (5 pre-existing + 4 new ones written this project), only the **Pillar page (P0, slug `cam-nang-tra-duong-nhan-toan-dien`) remains unwritten**. `C2-S4` ("uống lúc nào tốt nhất") is NOT missing — it was already covered by the existing post `uong-tra-duong-nhan-luc-nao-tot-nhat` and deliberately not duplicated. Don't re-check this cluster file again unless the user asks for genuinely new topics beyond the original 2026-07-20 plan.
+
+## Marketing Deliverables Created (2026-07-28, chat-delivered, NOT in git repo)
+These were generated as standalone files via `present_files` (delivered to the user's own downloads/outputs, outside this codebase) — they are not part of the site and won't be found by grepping the repo. If the user references them later ("bài Facebook đã viết", "kế hoạch 7 ngày marketing"), they mean these, not anything in `data/site.ts`:
+- 7-day general launch plan (`ke-hoach-7-ngay-gioi-thieu-thuong-hieu.md`) — goal: traffic/nhận diện, budget assumed ~12tr VND (user had no fixed number).
+- 5 Facebook posts (`5-bai-post-facebook.md`) — brand intro, beginner product, honest review, comparison, combo deals. Casual tone, real product names/prices/Shopee links, no fake urgency/claims.
+- 7-day per-channel plan for Facebook + TikTok + YouTube Shorts (`ke-hoach-7-ngay-facebook-tiktok-youtube.md`) — YouTube is a brand-new channel (user confirmed no existing channel), Shorts-only, no ads on YouTube in week 1 (too early, 0 subscribers). Reuses the same 5 FB posts' content repurposed across the 3 channels.
+- A keyword list for checking Google/Bing/AI-search visibility (given directly in chat, not a file) — organized by cluster (brand, kiến thức nền, hướng dẫn sử dụng, so sánh/mua hàng, pillar), with a note that AI search engines need natural-language question phrasing, not just keywords.
+- Backlink-building strategy was explained in chat (informational only, no file) — key point relayed to user: brand mentions (even unlinked, esp. YouTube per Ahrefs data cited in the audit) correlate more strongly with AI citations than backlinks; site currently has 0 backlinks/mentions per the original audit; avoid link schemes/paid directories (Google penalty risk); realistic timeline 3-6+ months.
+
+## Outstanding Items (as of 2026-07-28, don't re-derive — just pick up)
 - Real social media URLs (Facebook/TikTok/Zalo...) if the user has any, for `Organization` schema `sameAs`.
-- Consider Cloudflare (or similar) in front of GitHub Pages if the user wants to fix the "cache lifetime" PageSpeed diagnostic — GitHub Pages itself can't set custom cache headers.
-- More articles can be drafted from `cluster-plan.md` in the Dropbox audit folder beyond the 4 already published (`tra-duong-nhan-la-gi`, `ai-khong-nen-uong-tra-duong-nhan`, `cach-pha-tra-duong-nhan-dung-chuan`, `so-sanh-cac-loai-tra-duong-nhan`); a 5th brief (`C2-S4-uong-luc-nao-tot-nhat`) was intentionally skipped as a near-duplicate of the existing `uong-tra-duong-nhan-luc-nao-la-tot-nhat` post.
-- Optional/nice-to-have, not urgent: per-category OG images (currently all pages share one default `public/images/og-default.jpg`), a dedicated pillar/"cẩm nang toàn diện" page (referenced conceptually by new articles but not built).
-- Confirmed 2026-07-27: local `HEAD` and `origin/main` are in sync at commit `85bb8ce` ("Document PageSpeed findings and image optimization in SESSION_MEMORY.md") — user has been pushing promptly after each session. Still always verify with `git fetch origin main && git log origin/main -1 --oneline` before assuming the remote is current, rather than trusting this note indefinitely.
-- The user has asked "còn làm tiếp những gì" / "liệt kê việc còn làm" multiple times across sessions (2026-07-25, 2026-07-27 twice) and gotten essentially the same answer each time — this list is now stable. Don't re-derive it from scratch each time; just read this section, note anything genuinely resolved since, and present it. Only re-investigate if the user reports something new (an error, a metric regression, a new business decision).
+- Consider Cloudflare (or similar) in front of GitHub Pages if the user wants to fix the "cache lifetime" PageSpeed diagnostic — GitHub Pages itself can't set custom cache headers. This is now also part of the 31/7 deadline plan above.
+- Pillar page `cam-nang-tra-duong-nhan-toan-dien` — the only real remaining content gap (see Cluster Content Plan above).
+- Per-category OG images (currently all pages share one default `public/images/og-default.jpg`).
+- Confirmed 2026-07-28: local `HEAD` and `origin/main` are in sync at commit `ee14aa0`. User has been pushing promptly after each session (same-day, sometimes same-hour). Still always verify with `git fetch origin main && git log origin/main -1 --oneline` before assuming the remote is current, rather than trusting this note indefinitely.
+- The user has asked "còn làm tiếp những gì" / "liệt kê việc còn làm" multiple times across sessions (2026-07-25, 2026-07-27 x2) and gotten essentially the same answer each time — this list is now stable. Don't re-derive it from scratch each time; just read this section, note anything genuinely resolved since, and present it. Only re-investigate if the user reports something new (an error, a metric regression, a new business decision).
+- Session pattern observed: the user increasingly asks for **business/marketing deliverables** (7-day plans, FB posts, product lists, keyword lists) in addition to code work — always use `AskUserQuestion` for these before drafting if scope/budget/goal is genuinely unspecified (this worked well 2026-07-28: asked about product scope, goal, budget, channels before writing the first 7-day plan). The user is comfortable answering multiple rounds of clarifying questions when explicitly asked to.
 
 ## User Preferences (LOCKED)
 - User wants direct execution without repeated confirmation.
