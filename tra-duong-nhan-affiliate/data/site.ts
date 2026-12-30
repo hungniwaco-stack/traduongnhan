@@ -38,6 +38,7 @@ export type Product = {
   caution: string;
   affiliateUrl: string;
   brand?: string;
+  shortName?: string; // tên gọn cho H1/title; name giữ đúng tên trên sàn
   needs: Need[];
   updatedAt: string;
 };
@@ -61,6 +62,7 @@ export const categoryLabelMap: Record<BlogPost["category"], string> = {
 export const products: Product[] = [
   {
     id: "che-duong-nhan-14-vi-500g-hoa-moc",
+    shortName: "Chè dưỡng nhan 14 vị 500g có hoa mộc, Thiên Nhân",
     name: "Chè Dưỡng Nhan 14 Vị 500gr Có Hoa Mộc [Mua Gói Lớn 500gr]",
     image: "/images/products/01.jpg",
     priceOriginal: 105000,
@@ -79,6 +81,7 @@ export const products: Product[] = [
   },
   {
     id: "che-duong-nhan-tuyet-yen-onici",
+    shortName: "Set chè dưỡng nhan tuyết yến ONICI 13 nguyên liệu",
     name: "Chè dưỡng nhan tuyết yến ONICI SET 20-30 Gói Trà Thảo Mộc Dưỡng Nhan",
     image: "/images/products/02.jpg",
     priceOriginal: 78000,
@@ -114,6 +117,7 @@ export const products: Product[] = [
   },
   {
     id: "combo-4kg-che-duong-nhan-14-vi",
+    shortName: "Combo 4kg nguyên liệu chè dưỡng nhan 14 vị (5 set)",
     name: "Combo 4kg nguyên liệu chè dưỡng nhan (5 set 800g) 14 vị, set nấu chè dưỡng nhan",
     image: "/images/products/04.jpg",
     priceOriginal: 525000,
@@ -132,6 +136,7 @@ export const products: Product[] = [
   },
   {
     id: "che-duong-nhan-that-bach-am",
+    shortName: "Set chè thất bạch ẩm kiểu Quảng Đông, Tiệm An Lạc",
     name: "Chè dưỡng nhan Quảng Đông, set thất bạch ẩm, nguyên liệu dưỡng nhan tự nhiên, dễ nấu",
     image: "/images/products/05.jpg",
     priceOriginal: 80000,
@@ -150,6 +155,7 @@ export const products: Product[] = [
   },
   {
     id: "combo-2-set-che-duong-nhan-15-vi-phuong-nguyen",
+    shortName: "Combo 2 set chè dưỡng nhan 15 vị Phương Nguyên 500g",
     name: "Combo 2 set chè dưỡng nhan 15 vị 500g Phương Nguyên - Tặng 6 quà (2 tuyết yến, 2 đông trùng, 2 hạt chia)",
     image: "/images/products/06.jpg",
     priceOriginal: 150000,

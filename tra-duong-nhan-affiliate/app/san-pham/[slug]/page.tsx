@@ -20,7 +20,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const product = products.find((item) => item.id === params.slug);
   if (!product) return { title: "Sản phẩm không tồn tại" };
   return buildMetadata({
-    title: `${product.name} | Trà Dưỡng Nhan`,
+    title: product.shortName ?? `${product.name} | Trà Dưỡng Nhan`,
     description: product.shortDesc,
     path: `/san-pham/${product.id}`,
     image: product.image
@@ -38,6 +38,7 @@ export default function ProductPage({ params }: Props) {
   const webpSrc = withBasePath(product.image.replace(/\.jpg$/i, ".webp"));
   const relatedReview = posts.find((post) => post.productId === product.id);
   const url = `https://traduongnhan.shop/san-pham/${product.id}/`;
+  const heading = product.shortName ?? product.name;
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -61,7 +62,7 @@ export default function ProductPage({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://traduongnhan.shop/" },
-      { "@type": "ListItem", position: 2, name: product.name, item: url }
+      { "@type": "ListItem", position: 2, name: heading, item: url }
     ]
   };
 
@@ -70,9 +71,9 @@ export default function ProductPage({ params }: Props) {
       <JsonLd data={productSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: product.name }]} />
+      <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: heading }]} />
 
-      <h1>{product.name}</h1>
+      <h1>{heading}</h1>
 
       <picture>
         <source srcSet={webpSrc} type="image/webp" />
@@ -92,6 +93,9 @@ export default function ProductPage({ params }: Props) {
         {hasDiscount && discountPercent > 0 ? <span className="price-badge">-{discountPercent}%</span> : null}
       </p>
 
+      <AffiliateButton href={product.affiliateUrl} productName={product.name} />
+
+      {product.shortName ? <p>Tên trên sàn: {product.name}</p> : null}
       <p>{product.shortDesc}</p>
 
       <section className="card">

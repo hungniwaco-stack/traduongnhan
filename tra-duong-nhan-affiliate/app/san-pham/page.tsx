@@ -48,11 +48,11 @@ export default function ProductCatalogPage() {
       <SearchFilter
         label="Tìm sản phẩm"
         className="grid grid-3"
-        items={products.map((product) => ({
+        items={products.map((product, index) => ({
           id: product.id,
           text: `${product.name} ${product.shortDesc} ${product.ingredients}`,
           needs: product.needs,
-          card: <ProductCard key={product.id} product={product} />
+          card: <ProductCard key={product.id} product={product} priority={index === 0} />
         }))}
       />
     </section>

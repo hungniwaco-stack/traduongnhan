@@ -16,7 +16,7 @@ export function ArticleCard({ post }: { post: BlogPost }) {
   );
 }
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const hasDiscount = product.priceOriginal > product.priceSale;
   const discountPercent = hasDiscount
     ? Math.round(((product.priceOriginal - product.priceSale) / product.priceOriginal) * 100)
@@ -27,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Link href={`/san-pham/${product.id}`}>
         <picture>
           <source srcSet={webpSrc} type="image/webp" />
-          <img className="product-image" src={withBasePath(product.image)} alt={product.name} loading="lazy" decoding="async" width={1200} height={1200} />
+          <img className="product-image" src={withBasePath(product.image)} alt={product.name} loading={priority ? "eager" : "lazy"} {...(priority ? { fetchpriority: "high" } : {})} decoding="async" width={1200} height={1200} />
         </picture>
       </Link>
       <h3><Link href={`/san-pham/${product.id}`}>{product.name}</Link></h3>
