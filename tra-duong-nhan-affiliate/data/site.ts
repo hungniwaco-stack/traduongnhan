@@ -10,7 +10,7 @@ export type BlogPost = {
   title: string;
   description: string;
   category: "tra-duong-nhan" | "review-tra-duong-nhan" | "routine-dep-da" | "thanh-loc-co-the" | "kien-thuc-duong-nhan";
-  productId?: string;
+  productId?: string | null; // null: bài không gợi ý sản phẩm nào
   relatedSlugs?: string[];
   intro: string;
   toc: string[];
@@ -345,7 +345,7 @@ export const posts: BlogPost[] = [
     title: "Trà kỷ tử táo đỏ hoa cúc: có hợp da xạm, ngủ muộn?",
     description: "Đánh giá thực tế trà kỷ tử táo đỏ hoa cúc: hương vị, cách dùng và đối tượng phù hợp.",
     category: "review-tra-duong-nhan",
-    productId: "che-duong-nhan-14-vi-500g-hoa-moc",
+    productId: null,
     relatedSlugs: ["so-sanh-cac-loai-tra-duong-nhan", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau", "6-cong-thuc-tra-duong-nhan-de-uong-moi-ngay", "uong-tra-duong-nhan-luc-nao-la-tot-nhat"],
     intro: "Đây là một trong các combo dưỡng nhan phổ biến vì dễ uống và dễ duy trì. Bài review tập trung trải nghiệm thực tế cho người ngủ muộn và da xạm nhẹ.",
     toc: ["Hương vị thực tế", "Ai nên thử", "Cách dùng gợi ý"],
@@ -370,7 +370,7 @@ export const posts: BlogPost[] = [
     title: "Trà hoa hồng lai khô: có thực sự hỗ trợ đẹp da?",
     description: "Review trà hoa hồng lai khô: cảm nhận hương vị, cách pha và lưu ý cho người mới.",
     category: "review-tra-duong-nhan",
-    productId: "che-duong-nhan-tuyet-yen-onici",
+    productId: null,
     relatedSlugs: ["so-sanh-cac-loai-tra-duong-nhan", "kien-thuc-tra-duong-nhan-thanh-phan-va-luu-y", "routine-uong-tra-duong-nhan-21-ngay-cho-da-sang", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau"],
     intro: "Trà hoa hồng lai khô được nhiều người chọn vì mùi hương dễ chịu và cảm giác thư giãn. Nhưng có hợp bạn không còn tùy khẩu vị và lịch sinh hoạt.",
     toc: ["Điểm mạnh", "Điểm cần cân nhắc", "Cách uống thực tế"],
@@ -395,7 +395,7 @@ export const posts: BlogPost[] = [
     title: "Trà gạo lứt hoa hồng: có hợp thanh lọc và giữ dáng?",
     description: "Đánh giá trà gạo lứt hoa hồng cho người muốn thanh lọc nhẹ và giảm đồ uống ngọt.",
     category: "review-tra-duong-nhan",
-    productId: "tra-hoa-duong-nhan-chia-goi",
+    productId: null,
     relatedSlugs: ["so-sanh-cac-loai-tra-duong-nhan", "thanh-loc-co-the-bang-tra-thao-moc-7-ngay", "thuc-don-nhe-khi-dung-tra-duong-nhan", "6-cong-thuc-tra-duong-nhan-de-uong-moi-ngay"],
     intro: "Nếu bạn muốn một loại trà dễ uống ban ngày và có vị bùi nhẹ, trà gạo lứt hoa hồng là lựa chọn đáng cân nhắc.",
     toc: ["Cảm nhận vị trà", "Đối tượng phù hợp", "Checklist trước khi mua"],

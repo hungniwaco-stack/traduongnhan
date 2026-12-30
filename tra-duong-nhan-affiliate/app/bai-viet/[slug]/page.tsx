@@ -29,7 +29,7 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function BlogPostPage({ params }: Props) {
   const post = posts.find((item) => item.slug === params.slug);
   if (!post) notFound();
-  const productForPost = post.productId ? products.find((p) => p.id === post.productId) : products[0];
+  const productForPost = post.productId === null ? undefined : post.productId ? products.find((p) => p.id === post.productId) : products[0];
 
   const relatedPosts = post.relatedSlugs && post.relatedSlugs.length > 0
     ? post.relatedSlugs
@@ -139,10 +139,12 @@ export default function BlogPostPage({ params }: Props) {
         </section>
       ))}
 
-      <section>
-        <h2>Box sản phẩm gợi ý</h2>
-        {productForPost ? <ProductCard product={productForPost} /> : null}
-      </section>
+      {productForPost ? (
+        <section>
+          <h2>Box sản phẩm gợi ý</h2>
+          <ProductCard product={productForPost} />
+        </section>
+      ) : null}
 
       {productForPost ? (
         <AffiliateButton
