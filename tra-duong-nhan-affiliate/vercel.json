@@ -1,0 +1,35 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/san-pham/goji-tao-do-hoa-cuc/",
+      "destination": "/san-pham/che-duong-nhan-14-vi-500g-hoa-moc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/san-pham/hoa-hong-lai-kho/",
+      "destination": "/san-pham/che-duong-nhan-tuyet-yen-onici/",
+      "statusCode": 301
+    },
+    {
+      "source": "/san-pham/gao-lut-hoa-hong/",
+      "destination": "/san-pham/tra-hoa-duong-nhan-chia-goi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/san-pham/cam-thao-hoa-cuc/",
+      "destination": "/san-pham/combo-4kg-che-duong-nhan-14-vi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/san-pham/nhai-goji-tam-sen/",
+      "destination": "/san-pham/che-duong-nhan-that-bach-am/",
+      "statusCode": 301
+    },
+    {
+      "source": "/san-pham/tra-tui-loc-duong-nhan/",
+      "destination": "/san-pham/combo-2-set-che-duong-nhan-15-vi-phuong-nguyen/",
+      "statusCode": 301
+    }
+  ]
+}

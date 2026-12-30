@@ -5,6 +5,7 @@ import { categoryLabelMap, posts, products } from "@/data/site";
 import { Breadcrumb, DisclaimerBox, TableOfContents } from "@/components/LayoutBits";
 import { FAQSection, ProductCard } from "@/components/CardSet";
 import JsonLd from "@/components/JsonLd";
+import AffiliateButton from "@/components/AffiliateButton";
 import { buildMetadata } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
@@ -37,7 +38,7 @@ export default function BlogPostPage({ params }: Props) {
         .slice(0, 3)
     : posts.filter((item) => item.category === post.category && item.slug !== post.slug).slice(0, 3);
   const isReview = post.category === "review-tra-duong-nhan";
-  const updatedAt = post.updatedAt ?? "30/05/2026";
+  const updatedAt = post.updatedAt;
   const [day, month, year] = updatedAt.split("/");
   const updatedAtIso = `${year}-${month}-${day}`;
   const url = `https://traduongnhan.shop/bai-viet/${post.slug}/`;
@@ -108,14 +109,14 @@ export default function BlogPostPage({ params }: Props) {
       <TableOfContents items={post.toc} />
       {isReview ? (
         <>
-          <section className="card">
+          {post.productId ? <section className="card">
             <h2>So sánh nhanh</h2>
             <ul>
               <li><strong>Hương vị:</strong> {post.sections[0]?.points?.[0] ?? "Dịu, dễ uống."}</li>
               <li><strong>Độ tiện:</strong> {post.sections[1]?.points?.[0] ?? "Phù hợp người bận rộn."}</li>
               <li><strong>Nhóm phù hợp:</strong> {(post.bestFor?.[0] ?? "Dân văn phòng cần thư giãn nhẹ.").replace(".", "")}</li>
             </ul>
-          </section>
+          </section> : null}
           <section className="card">
             <h2>Checklist quyết định mua</h2>
             <ul>
@@ -131,7 +132,8 @@ export default function BlogPostPage({ params }: Props) {
       {post.sections.map((section, index) => (
         <section key={section.heading}>
           <h2>{section.heading}</h2>
-          <h3>Gợi ý triển khai</h3>
+          <h3>{section.subheading}</h3>
+          {section.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>
           {index === 1 ? <DisclaimerBox /> : null}
         </section>
@@ -143,14 +145,12 @@ export default function BlogPostPage({ params }: Props) {
       </section>
 
       {productForPost ? (
-        <a
+        <AffiliateButton
           className="sticky-mobile-cta"
           href={productForPost.affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored nofollow"
-        >
-          Xem giá sản phẩm trên Shopee
-        </a>
+          productName={productForPost.name}
+          label="Xem giá sản phẩm trên Shopee"
+        />
       ) : null}
 
       <FAQSection faqs={post.faqs} />

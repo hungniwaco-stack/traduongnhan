@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
     : 0;
   const webpSrc = withBasePath(product.image.replace(/\.jpg$/i, ".webp"));
   return (
-    <article className="card">
+    <article className="card product-card">
       <Link href={`/san-pham/${product.id}`}>
         <picture>
           <source srcSet={webpSrc} type="image/webp" />
@@ -38,7 +38,7 @@ export function ProductCard({ product }: { product: Product }) {
       </p>
       <p>{product.shortDesc}</p>
       <ul>{product.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
-      <AffiliateButton href={product.affiliateUrl} />
+      <AffiliateButton href={product.affiliateUrl} productName={product.name} />
     </article>
   );
 }

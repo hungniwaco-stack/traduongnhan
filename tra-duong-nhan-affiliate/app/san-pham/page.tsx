@@ -3,6 +3,7 @@ import { products } from "@/data/site";
 import { Breadcrumb } from "@/components/LayoutBits";
 import { ProductCard } from "@/components/CardSet";
 import JsonLd from "@/components/JsonLd";
+import SearchFilter from "@/components/SearchFilter";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -35,7 +36,7 @@ export default function ProductCatalogPage() {
   };
 
   return (
-    <section className="article">
+    <section className="article article-wide">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={itemListSchema} />
 
@@ -44,9 +45,16 @@ export default function ProductCatalogPage() {
       <h1>Danh mục sản phẩm trà dưỡng nhan</h1>
       <p>Toàn bộ {products.length} sản phẩm trà dưỡng nhan đang được gợi ý trên trang, kèm giá tham khảo và link mua trên Shopee. Một số link là link affiliate — giá không đổi cho bạn.</p>
 
-      <div className="grid grid-3">
-        {products.map((product) => <ProductCard key={product.id} product={product} />)}
-      </div>
+      <SearchFilter
+        label="Tìm sản phẩm"
+        className="grid grid-3"
+        items={products.map((product) => ({
+          id: product.id,
+          text: `${product.name} ${product.shortDesc} ${product.ingredients}`,
+          needs: product.needs,
+          card: <ProductCard key={product.id} product={product} />
+        }))}
+      />
     </section>
   );
 }

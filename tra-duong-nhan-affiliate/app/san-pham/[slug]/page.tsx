@@ -45,7 +45,7 @@ export default function ProductPage({ params }: Props) {
     name: product.name,
     image: `https://traduongnhan.shop${product.image}`,
     description: product.shortDesc,
-    brand: { "@type": "Brand", name: "Trà Dưỡng Nhan" },
+    ...(product.brand ? { brand: { "@type": "Brand", name: product.brand } } : {}),
     offers: {
       "@type": "Offer",
       url,
@@ -77,7 +77,7 @@ export default function ProductPage({ params }: Props) {
       <picture>
         <source srcSet={webpSrc} type="image/webp" />
         <img
-          className="product-image"
+          className="product-image product-image-detail"
           src={withBasePath(product.image)}
           alt={product.name}
           width={1200}
@@ -115,7 +115,7 @@ export default function ProductPage({ params }: Props) {
       </section>
 
       <section className="card">
-        <h2>Trải nghiệm thực tế</h2>
+        <h2>Khi dùng</h2>
         <p>{product.experience}</p>
       </section>
 
@@ -123,7 +123,7 @@ export default function ProductPage({ params }: Props) {
         <strong>Lưu ý:</strong> {product.caution} Nội dung chỉ mang tính tham khảo, không thay thế tư vấn y tế chuyên môn.
       </section>
 
-      <AffiliateButton href={product.affiliateUrl} />
+      <AffiliateButton href={product.affiliateUrl} productName={product.name} />
 
       {relatedReview ? (
         <section>

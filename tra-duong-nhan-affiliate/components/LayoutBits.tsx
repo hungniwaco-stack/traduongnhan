@@ -1,27 +1,4 @@
 ﻿import Link from "next/link";
-import { withBasePath } from "@/lib/withBasePath";
-
-export function Header() {
-  return (
-    <header className="site-header">
-      <div className="container nav">
-        <Link href="/" className="brand" aria-label="Trà Dưỡng Nhan">
-          <img className="brand-image" src={withBasePath("/images/brand/logo.png")} alt="Logo Trà Dưỡng Nhan" width={240} height={74} loading="eager" decoding="async" />
-          <span className="brand-label">TRÀ DƯỠNG NHAN</span>
-        </Link>
-        <nav>
-          <Link href="/">Trang chủ</Link>
-          <Link href="/tra-duong-nhan">Trà dưỡng nhan</Link>
-          <Link href="/review-tra-duong-nhan">Review trà dưỡng nhan</Link>
-          <Link href="/routine-dep-da">Routine đẹp da</Link>
-          <Link href="/thanh-loc-co-the">Thanh lọc cơ thể</Link>
-          <Link href="/kien-thuc-duong-nhan">Kiến thức dưỡng nhan</Link>
-          <Link href="/san-pham">Danh mục sản phẩm</Link>
-        </nav>
-      </div>
-    </header>
-  );
-}
 
 export function Footer() {
   return (

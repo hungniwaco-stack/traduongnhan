@@ -89,7 +89,7 @@ export default function HomePage() {
 
       <section className="section">
         <h2>Chuyên mục chính</h2>
-        <div className="grid grid-3">{categories.map((cat) => <CategoryCard key={cat.slug} slug={cat.slug} name={cat.name} desc={cat.desc} />)}</div>
+        <div className="grid grid-categories">{categories.map((cat) => <CategoryCard key={cat.slug} slug={cat.slug} name={cat.name} desc={cat.desc} />)}</div>
       </section>
 
       <section className="section">

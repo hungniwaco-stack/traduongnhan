@@ -2,7 +2,8 @@
 import Script from "next/script";
 import { Noto_Sans, Noto_Serif } from "next/font/google";
 import "./globals.css";
-import { Footer, Header } from "@/components/LayoutBits";
+import { Footer } from "@/components/LayoutBits";
+import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
     title: "Trà dưỡng nhan | Review và routine làm đẹp từ trà",
     description: "Blog affiliate trà dưỡng nhan: review thực tế, kiến thức thành phần và routine chăm sóc sắc đẹp mỗi ngày.",
     path: "/"
-  })
+  }),
+  robots: { index: true, follow: true }
 };
 
 const organizationSchema = {
