@@ -22,8 +22,8 @@ const notoSerif = Noto_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://traduongnhan.shop"),
   ...buildMetadata({
-    title: "Trà dưỡng nhan | Review và routine làm đẹp từ trà",
-    description: "Blog affiliate trà dưỡng nhan: review thực tế, kiến thức thành phần và routine chăm sóc sắc đẹp mỗi ngày.",
+    title: "Trà dưỡng nhan | Gợi ý chọn trà và routine",
+    description: "Blog affiliate trà dưỡng nhan: gợi ý chọn trà, kiến thức thành phần và routine chăm sóc sắc đẹp mỗi ngày.",
     path: "/"
   }),
   robots: { index: true, follow: true }
@@ -35,7 +35,7 @@ const organizationSchema = {
   name: "Trà Dưỡng Nhan",
   url: "https://traduongnhan.shop/",
   logo: "https://traduongnhan.shop/images/brand/logo.png",
-  description: "Blog affiliate trà dưỡng nhan: review thực tế, kiến thức thành phần và routine chăm sóc sắc đẹp mỗi ngày."
+  description: "Blog affiliate trà dưỡng nhan: gợi ý chọn trà, kiến thức thành phần và routine chăm sóc sắc đẹp mỗi ngày."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

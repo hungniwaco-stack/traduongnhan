@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Routine đẹp da với trà dưỡng nhan",
-  description: "Lộ trình uống trà dưỡng nhan và thói quen sinh hoạt giúp da khỏe, sáng và dễ duy trì.",
+  description: "Lộ trình uống trà dưỡng nhan và thói quen sinh hoạt dễ duy trì.",
   path: "/routine-dep-da"
 });
 

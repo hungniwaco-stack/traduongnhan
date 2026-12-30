@@ -22,8 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Real content dates. Bump the matching one when a page's content changes.
   const unchangedSince: Record<string, string> = {
-    "/ve-chung-toi": "2026-07-27",
-    "/chinh-sach-affiliate": "2026-07-22",
+    "/ve-chung-toi": "2026-12-30",
+    "/chinh-sach-affiliate": "2026-12-30",
     "/lien-he": "2026-07-22",
     "/dieu-khoan-su-dung": "2026-07-22"
   };

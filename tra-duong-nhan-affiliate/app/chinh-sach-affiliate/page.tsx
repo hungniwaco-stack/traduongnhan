@@ -15,10 +15,10 @@ export default function AffiliatePolicyPage() {
       <ul>
         <li>Chúng tôi có thể nhận hoa hồng khi bạn mua qua link affiliate.</li>
         <li>Giá sản phẩm không tăng thêm vì việc này.</li>
-        <li>Đánh giá sản phẩm vẫn dựa trên tiêu chí nội dung trung thực và hữu ích cho người đọc.</li>
+        <li>Nội dung gợi ý sản phẩm vẫn dựa trên tiêu chí nội dung trung thực và hữu ích cho người đọc.</li>
       </ul>
       <p>Nếu có cập nhật lớn về chính sách, nội dung trang này sẽ được chỉnh sửa công khai.</p>
-      <p><strong>Cập nhật lần cuối:</strong> 30/05/2026</p>
+      <p><strong>Cập nhật lần cuối:</strong> 30/12/2026</p>
     </section>
   );
 }

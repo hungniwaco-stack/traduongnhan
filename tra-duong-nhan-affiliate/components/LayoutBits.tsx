@@ -6,7 +6,7 @@ export function Footer() {
       <div className="container grid grid-3">
         <div>
           <h3>Về chúng tôi</h3>
-          <p>Blog trà dưỡng nhan chia sẻ trải nghiệm thực tế, kiến thức chọn trà và routine chăm sóc sắc đẹp bền vững.</p>
+          <p>Blog trà dưỡng nhan chia sẻ gợi ý, kiến thức chọn trà và routine chăm sóc sắc đẹp bền vững.</p>
         </div>
         <div>
           <h3>Thông tin</h3>

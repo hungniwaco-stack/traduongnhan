@@ -44,9 +44,9 @@ export type Product = {
 
 export const categories = [
   { slug: "tra-duong-nhan", name: "Trà dưỡng nhan", desc: "Gợi ý trà dưỡng nhan dễ bắt đầu, dễ duy trì mỗi ngày." },
-  { slug: "review-tra-duong-nhan", name: "Review trà dưỡng nhan", desc: "Đánh giá thực tế sản phẩm trà dưỡng nhan theo nhu cầu da và cơ địa." },
+  { slug: "review-tra-duong-nhan", name: "Review trà dưỡng nhan", desc: "Gợi ý chọn trà dưỡng nhan theo nhu cầu, khẩu vị và lịch sinh hoạt." },
   { slug: "routine-dep-da", name: "Routine đẹp da", desc: "Routine uống trà và chăm sóc da đơn giản cho người bận rộn." },
-  { slug: "thanh-loc-co-the", name: "Thanh lọc cơ thể", desc: "Cách dùng trà thảo mộc hỗ trợ thanh lọc nhẹ nhàng, an toàn." },
+  { slug: "thanh-loc-co-the", name: "Thanh lọc cơ thể", desc: "Thay đồ uống ngọt bằng trà thảo mộc và giữ thói quen lành mạnh." },
   { slug: "kien-thuc-duong-nhan", name: "Kiến thức dưỡng nhan", desc: "Kiến thức nền về thành phần, cách uống và lưu ý khi dùng trà dưỡng nhan." }
 ] as const;
 
@@ -97,7 +97,7 @@ export const products: Product[] = [
   },
   {
     id: "tra-hoa-duong-nhan-chia-goi",
-    name: "Giảm Cân, Trà Hỗ Trợ Làm Đẹp Da Mát Gan Ngủ Ngon Đen Tóc",
+    name: "Trà hoa và quả khô chia sẵn từng gói",
     image: "/images/products/03.jpg",
     priceOriginal: 85000,
     priceSale: 85000,
@@ -114,7 +114,7 @@ export const products: Product[] = [
   },
   {
     id: "combo-4kg-che-duong-nhan-14-vi",
-    name: "Combo 4kg nguyên liệu chè dưỡng nhan (5 set 800g) 14 vị thượng hạng, set nấu chè dưỡng nhan",
+    name: "Combo 4kg nguyên liệu chè dưỡng nhan (5 set 800g) 14 vị, set nấu chè dưỡng nhan",
     image: "/images/products/04.jpg",
     priceOriginal: 525000,
     priceSale: 439000,
@@ -187,8 +187,8 @@ export const posts: BlogPost[] = [
     ],
     faqs: [
       { question: "Người mới nên uống mấy ly mỗi ngày?", answer: "Thường 1-2 ly là mức dễ duy trì và dễ theo dõi phản ứng cơ thể." },
-      { question: "Uống trà dưỡng nhan có cần kiêng gì không?", answer: "Nên hạn chế uống quá ngọt và giữ lịch sinh hoạt ổn định để thấy khác biệt rõ hơn." },
-      { question: "Bao lâu thì thấy phù hợp?", answer: "Nhiều người bắt đầu cảm nhận sau 2-3 tuần duy trì đều." }
+      { question: "Uống trà dưỡng nhan có cần kiêng gì không?", answer: "Nên hạn chế uống quá ngọt và giữ lịch sinh hoạt ổn định để dễ theo dõi cơ thể." },
+      { question: "Bao lâu thì thấy phù hợp?", answer: "Không có mốc chung. Bạn có thể theo dõi 2-3 tuần để xem loại trà có hợp khẩu vị và cơ địa không." }
     ],
     needs: ["dep-da"],
     updatedAt: "30/12/2026"
@@ -220,11 +220,11 @@ export const posts: BlogPost[] = [
     description: "Khung giờ uống trà dưỡng nhan theo mục tiêu: đẹp da, thanh lọc và thư giãn.",
     category: "kien-thuc-duong-nhan",
     relatedSlugs: ["lich-uong-tra-duong-nhan-sang-trua-toi", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau", "routine-uong-tra-duong-nhan-21-ngay-cho-da-sang"],
-    intro: "Uống đúng giờ giúp trà dưỡng nhan phát huy vai trò hỗ trợ tốt hơn. Quan trọng là lịch uống đều và không quá sát giờ ngủ.",
+    intro: "Chọn khung giờ cố định giúp bạn dễ duy trì thói quen uống trà. Quan trọng là uống đều và không quá sát giờ ngủ.",
     toc: ["Khung giờ sáng", "Khung giờ chiều", "Khung giờ tối"],
     sections: [
       { heading: "Buổi sáng", subheading: "Uống trà sau bữa sáng nhẹ", points: ["Uống sau ăn nhẹ", "Ưu tiên trà vị thanh", "Không uống quá đậm"] },
-      { heading: "Buổi chiều", subheading: "Ly trà buổi chiều trước 17h", points: ["Uống trước 17h", "Hỗ trợ giảm thèm đồ ngọt", "Giữ đủ nước trong ngày"] },
+      { heading: "Buổi chiều", subheading: "Ly trà buổi chiều trước 17h", points: ["Uống trước 17h", "Có thể thay cho đồ uống ngọt", "Giữ đủ nước trong ngày"] },
       { heading: "Buổi tối", subheading: "Trà dịu buổi tối, cách xa giờ ngủ", points: ["Chọn loại dịu nhẹ", "Tránh uống sát giờ ngủ", "Duy trì lượng vừa phải"] }
     ],
     faqs: [
@@ -249,17 +249,17 @@ export const posts: BlogPost[] = [
       { heading: "Lưu ý an toàn", subheading: "Trà thảo mộc không thay thế thuốc", points: ["Không dùng thay thuốc", "Dùng lượng vừa phải", "Theo dõi phản ứng cá nhân"] }
     ],
     faqs: [
-      { question: "Trà dưỡng nhan có thay thế skincare không?", answer: "Không, trà dưỡng nhan chỉ hỗ trợ từ bên trong và cần kết hợp chăm sóc da tổng thể." },
+      { question: "Trà dưỡng nhan có thay thế skincare không?", answer: "Không. Trà dưỡng nhan là đồ uống, không thay thế việc chăm sóc da." },
       { question: "Có phải ai cũng hợp cùng một loại trà?", answer: "Không, khẩu vị và cơ địa khác nhau nên cần thử lượng nhỏ trước." },
-      { question: "Nên mua theo tiêu chí nào?", answer: "Ưu tiên nguồn gốc rõ ràng, thành phần minh bạch và đánh giá thực tế." }
+      { question: "Nên mua theo tiêu chí nào?", answer: "Ưu tiên nguồn gốc rõ ràng, thành phần minh bạch và đánh giá có ảnh thật từ người mua." }
     ],
     needs: ["dep-da"],
     updatedAt: "30/12/2026"
   },
   {
     slug: "routine-uong-tra-duong-nhan-21-ngay-cho-da-sang",
-    title: "Routine uống trà dưỡng nhan 21 ngày cho da sáng khỏe",
-    description: "Lộ trình 21 ngày kết hợp uống trà dưỡng nhan và thói quen sinh hoạt giúp da khỏe hơn.",
+    title: "Routine uống trà dưỡng nhan 21 ngày dễ duy trì",
+    description: "Lộ trình 21 ngày kết hợp uống trà dưỡng nhan với ngủ đúng giờ và uống đủ nước.",
     category: "routine-dep-da",
     relatedSlugs: ["lich-uong-tra-duong-nhan-sang-trua-toi", "thuc-don-nhe-khi-dung-tra-duong-nhan", "6-cong-thuc-tra-duong-nhan-de-uong-moi-ngay"],
     intro: "Thay vì kỳ vọng nhanh, routine 21 ngày giúp bạn tạo nền tảng: uống đủ nước, uống trà đều và ngủ đúng giờ.",
@@ -267,7 +267,7 @@ export const posts: BlogPost[] = [
     sections: [
       { heading: "Tuần 1", subheading: "Làm quen với 1 ly trà mỗi ngày", points: ["Bắt đầu 1 ly/ngày", "Chọn 1 công thức dễ uống", "Theo dõi da và giấc ngủ"] },
       { heading: "Tuần 2", subheading: "Giữ nhịp uống trà và giờ ngủ", points: ["Tăng lên 2 ly/ngày nếu phù hợp", "Giảm đồ uống nhiều đường", "Giữ giờ ngủ ổn định"] },
-      { heading: "Tuần 3", subheading: "Chọn công thức hợp da để duy trì lâu dài", points: ["Tinh chỉnh công thức hợp nhất", "Duy trì đều 5-6 ngày/tuần", "Kết hợp vận động nhẹ"] }
+      { heading: "Tuần 3", subheading: "Chọn công thức hợp khẩu vị để duy trì lâu dài", points: ["Tinh chỉnh công thức hợp nhất", "Duy trì đều 5-6 ngày/tuần", "Kết hợp vận động nhẹ"] }
     ],
     faqs: [
       { question: "Có cần uống đúng 21 ngày liên tục?", answer: "Bạn nên duy trì đều, nếu bỏ 1 ngày thì quay lại lịch ngay hôm sau." },
@@ -301,10 +301,10 @@ export const posts: BlogPost[] = [
   {
     slug: "thuc-don-nhe-khi-dung-tra-duong-nhan",
     title: "Thực đơn nhẹ khi dùng trà dưỡng nhan để tối ưu routine",
-    description: "Gợi ý thực đơn nhẹ kết hợp trà dưỡng nhan giúp routine đẹp da bền vững hơn.",
+    description: "Gợi ý thực đơn nhẹ đi cùng trà dưỡng nhan để thói quen dễ duy trì.",
     category: "routine-dep-da",
     relatedSlugs: ["routine-uong-tra-duong-nhan-21-ngay-cho-da-sang", "uong-tra-duong-nhan-luc-nao-la-tot-nhat", "thanh-loc-co-the-bang-tra-thao-moc-7-ngay"],
-    intro: "Trà dưỡng nhan hiệu quả hơn khi đi kèm thói quen ăn uống cân bằng: ít đường, đủ đạm, đủ chất xơ.",
+    intro: "Trà chỉ là một phần nhỏ. Nền tảng vẫn là ăn uống cân bằng: ít đường, đủ đạm, đủ chất xơ.",
     toc: ["Nguyên tắc ăn nhẹ", "Gợi ý theo bữa", "Mẹo duy trì"],
     sections: [
       { heading: "Nguyên tắc ăn nhẹ", subheading: "Bớt đồ ngọt, thêm rau và đạm nạc", points: ["Giảm đồ ngọt", "Ưu tiên rau và đạm nạc", "Uống đủ nước"] },
@@ -321,7 +321,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "thanh-loc-co-the-bang-tra-thao-moc-7-ngay",
-    title: "Thanh lọc cơ thể bằng trà thảo mộc 7 ngày: lộ trình an toàn",
+    title: "Thanh lọc cơ thể bằng trà thảo mộc 7 ngày: lộ trình nhẹ nhàng",
     description: "Lộ trình 7 ngày thanh lọc nhẹ với trà thảo mộc, phù hợp người mới bắt đầu.",
     category: "thanh-loc-co-the",
     relatedSlugs: ["uong-tra-duong-nhan-luc-nao-la-tot-nhat", "review-tra-gao-lut-hoa-hong-co-hop-thanh-loc", "thuc-don-nhe-khi-dung-tra-duong-nhan"],
@@ -333,8 +333,8 @@ export const posts: BlogPost[] = [
       { heading: "Những điều cần tránh", subheading: "Sai lầm khiến việc thanh lọc phản tác dụng", points: ["Nhịn ăn quá mức", "Uống trà quá đặc", "Kỳ vọng kết quả tức thì"] }
     ],
     faqs: [
-      { question: "7 ngày có đủ để thấy khác biệt không?", answer: "Bạn có thể thấy sự khác biệt nhẹ về thói quen và cảm giác cơ thể." },
-      { question: "Có cần tập thể dục trong 7 ngày không?", answer: "Nên kết hợp vận động nhẹ để routine hiệu quả và bền hơn." },
+      { question: "7 ngày có đủ để thấy khác biệt không?", answer: "7 ngày chủ yếu để tập thói quen, không nên kỳ vọng cơ thể thay đổi rõ." },
+      { question: "Có cần tập thể dục trong 7 ngày không?", answer: "Nên kết hợp vận động nhẹ để thói quen dễ duy trì hơn." },
       { question: "Có nên uống 3-4 ly mỗi ngày?", answer: "Không cần, 1-2 ly/ngày thường đã phù hợp với người mới." }
     ],
     needs: ["van-phong"],
@@ -343,17 +343,17 @@ export const posts: BlogPost[] = [
   {
     slug: "review-tra-goji-tao-do-hoa-cuc-co-hop-da-xam",
     title: "Trà kỷ tử táo đỏ hoa cúc: có hợp da xạm, ngủ muộn?",
-    description: "Đánh giá thực tế trà kỷ tử táo đỏ hoa cúc: hương vị, cách dùng và đối tượng phù hợp.",
+    description: "Gợi ý chọn trà kỷ tử táo đỏ hoa cúc: hương vị thường gặp, cách dùng và đối tượng phù hợp.",
     category: "review-tra-duong-nhan",
     productId: null,
     relatedSlugs: ["so-sanh-cac-loai-tra-duong-nhan", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau", "6-cong-thuc-tra-duong-nhan-de-uong-moi-ngay", "uong-tra-duong-nhan-luc-nao-la-tot-nhat"],
-    intro: "Đây là một trong các combo dưỡng nhan phổ biến vì dễ uống và dễ duy trì. Bài review tập trung trải nghiệm thực tế cho người ngủ muộn và da xạm nhẹ.",
-    toc: ["Hương vị thực tế", "Ai nên thử", "Cách dùng gợi ý"],
+    intro: "Kỷ tử, táo đỏ và hoa cúc là cách phối dễ pha tại nhà, hợp để người mới thử. Bài này tổng hợp thông tin tham khảo, không phải đánh giá sau khi dùng thử.",
+    toc: ["Hương vị thường gặp", "Ai nên thử", "Cách dùng gợi ý"],
     quickSummary: ["Vị thanh, ngọt nhẹ.", "Dễ hợp người mới.", "Phù hợp uống sáng hoặc chiều."],
     bestFor: ["Người mới bắt đầu uống trà dưỡng nhan.", "Người cần loại dễ uống, dễ duy trì."],
     notFor: ["Người không hợp vị ngọt tự nhiên.", "Người muốn hiệu quả tức thì."],
     sections: [
-      { heading: "Hương vị thực tế", subheading: "Mùi hoa cúc và vị ngọt của táo đỏ", points: ["Mùi cúc dịu", "Vị táo đỏ nhẹ", "Hậu vị dễ chịu"] },
+      { heading: "Hương vị thường gặp", subheading: "Mùi hoa cúc và vị ngọt của táo đỏ", points: ["Mùi cúc dịu", "Vị táo đỏ nhẹ", "Hậu vị dễ chịu"] },
       { heading: "Ai nên thử", subheading: "Phù hợp người ngủ muộn và người mới", points: ["Người ngủ muộn nhẹ", "Người uống trà lần đầu", "Người cần routine đơn giản"] },
       { heading: "Cách dùng gợi ý", subheading: "Số ly, thời điểm và thời gian theo dõi", points: ["1-2 ly mỗi ngày", "Ưu tiên uống sau ăn", "Duy trì 2-3 tuần"] }
     ],
@@ -368,19 +368,19 @@ export const posts: BlogPost[] = [
   {
     slug: "review-tra-hoa-hong-lai-kho-co-thuc-su-dep-da",
     title: "Trà hoa hồng lai khô: có thực sự hỗ trợ đẹp da?",
-    description: "Review trà hoa hồng lai khô: cảm nhận hương vị, cách pha và lưu ý cho người mới.",
+    description: "Gợi ý về trà hoa hồng lai khô: hương vị thường gặp, cách pha và lưu ý cho người mới.",
     category: "review-tra-duong-nhan",
     productId: null,
     relatedSlugs: ["so-sanh-cac-loai-tra-duong-nhan", "kien-thuc-tra-duong-nhan-thanh-phan-va-luu-y", "routine-uong-tra-duong-nhan-21-ngay-cho-da-sang", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau"],
-    intro: "Trà hoa hồng lai khô được nhiều người chọn vì mùi hương dễ chịu và cảm giác thư giãn. Nhưng có hợp bạn không còn tùy khẩu vị và lịch sinh hoạt.",
-    toc: ["Điểm mạnh", "Điểm cần cân nhắc", "Cách uống thực tế"],
+    intro: "Trà hoa hồng lai khô có hương hoa rõ, thường được pha để uống thư giãn. Có hợp bạn không còn tùy khẩu vị và lịch sinh hoạt. Bài này tổng hợp thông tin tham khảo, không phải đánh giá sau khi dùng thử.",
+    toc: ["Điểm mạnh", "Điểm cần cân nhắc", "Cách pha gợi ý"],
     quickSummary: ["Hương hoa rõ.", "Hợp routine tối.", "Nên pha nhạt nếu mới bắt đầu."],
     bestFor: ["Người thích hương hoa.", "Người cần ritual tối thư giãn."],
     notFor: ["Người nhạy với mùi floral.", "Người thích trà vị đậm mạnh."],
     sections: [
       { heading: "Điểm mạnh", subheading: "Hương hoa hồng và thói quen buổi tối", points: ["Mùi thơm dễ nhận biết", "Dễ tạo thói quen uống", "Phù hợp uống chậm buổi tối"] },
       { heading: "Điểm cần cân nhắc", subheading: "Khi mùi hoa hoặc vị đậm không hợp bạn", points: ["Mùi hoa có thể kén người", "Pha quá đậm sẽ gắt", "Không thay thế chăm sóc da tổng thể"] },
-      { heading: "Cách uống thực tế", subheading: "Lượng trà, nước và thời gian ủ", points: ["Pha 3g với 220ml nước nóng", "Ủ 4-6 phút", "Uống tối sớm thay đồ ngọt"] }
+      { heading: "Cách pha gợi ý", subheading: "Lượng trà, nước và thời gian ủ", points: ["Pha 3g với 220ml nước nóng", "Ủ 4-6 phút", "Uống tối sớm thay đồ ngọt"] }
     ],
     faqs: [
       { question: "Uống hằng ngày có được không?", answer: "Có thể, với lượng vừa phải và theo dõi phản ứng cá nhân." },
@@ -393,17 +393,17 @@ export const posts: BlogPost[] = [
   {
     slug: "review-tra-gao-lut-hoa-hong-co-hop-thanh-loc",
     title: "Trà gạo lứt hoa hồng: có hợp thanh lọc và giữ dáng?",
-    description: "Đánh giá trà gạo lứt hoa hồng cho người muốn thanh lọc nhẹ và giảm đồ uống ngọt.",
+    description: "Gợi ý chọn trà gạo lứt hoa hồng cho người muốn giảm đồ uống ngọt.",
     category: "review-tra-duong-nhan",
     productId: null,
     relatedSlugs: ["so-sanh-cac-loai-tra-duong-nhan", "thanh-loc-co-the-bang-tra-thao-moc-7-ngay", "thuc-don-nhe-khi-dung-tra-duong-nhan", "6-cong-thuc-tra-duong-nhan-de-uong-moi-ngay"],
-    intro: "Nếu bạn muốn một loại trà dễ uống ban ngày và có vị bùi nhẹ, trà gạo lứt hoa hồng là lựa chọn đáng cân nhắc.",
-    toc: ["Cảm nhận vị trà", "Đối tượng phù hợp", "Checklist trước khi mua"],
+    intro: "Nếu bạn muốn một loại trà dễ uống ban ngày và có vị bùi nhẹ, trà gạo lứt hoa hồng là lựa chọn đáng cân nhắc. Bài này tổng hợp thông tin tham khảo, không phải đánh giá sau khi dùng thử.",
+    toc: ["Hương vị thường gặp", "Đối tượng phù hợp", "Checklist trước khi mua"],
     quickSummary: ["Vị bùi nhẹ, dễ uống.", "Hợp thay đồ uống ngọt.", "Pha nhanh, tiện mang đi làm."],
     bestFor: ["Người muốn giảm nước ngọt.", "Người thích vị rang dịu nhẹ."],
     notFor: ["Người kỳ vọng hiệu quả giảm cân tức thì.", "Người không hợp mùi gạo rang."],
     sections: [
-      { heading: "Cảm nhận vị trà", subheading: "Mùi gạo rang và hậu vị", points: ["Mùi rang thơm", "Hậu vị nhẹ", "Ít gắt khi pha đúng"] },
+      { heading: "Hương vị thường gặp", subheading: "Mùi gạo rang và hậu vị", points: ["Mùi rang thơm", "Hậu vị nhẹ", "Ít gắt khi pha đúng"] },
       { heading: "Đối tượng phù hợp", subheading: "Người bận rộn muốn bớt nước ngọt", points: ["Dân văn phòng bận rộn", "Người cần trà uống ban ngày", "Người mới bắt đầu thanh lọc nhẹ"] },
       { heading: "Checklist trước khi mua", subheading: "Ba việc nên kiểm tra trước khi đặt mua", points: ["Kiểm tra thành phần", "Xem phản hồi người dùng", "Bắt đầu gói nhỏ trước"] }
     ],
@@ -418,20 +418,20 @@ export const posts: BlogPost[] = [
   {
     slug: "tra-duong-nhan-la-gi",
     title: "Trà dưỡng nhan là gì? Thành phần và công dụng thường gặp",
-    description: "Giải thích trà dưỡng nhan là gì, thường gồm thành phần nào và các công dụng phổ biến được người dùng chia sẻ.",
+    description: "Giải thích trà dưỡng nhan là gì, thường gồm thành phần nào và những công dụng hay được nhắc đến.",
     category: "kien-thuc-duong-nhan",
     relatedSlugs: ["kien-thuc-tra-duong-nhan-thanh-phan-va-luu-y", "ai-khong-nen-uong-tra-duong-nhan", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau"],
     intro: "Trà dưỡng nhan là tên gọi chung cho các loại trà thảo mộc phối trộn từ nhiều nguyên liệu tự nhiên như kỷ tử, táo đỏ, hoa cúc, hoa hồng. Bài viết tổng hợp thông tin cơ bản để bạn hiểu rõ trước khi bắt đầu dùng.",
-    toc: ["Trà dưỡng nhan là gì", "Thành phần thường gặp", "Công dụng được nhiều người chia sẻ"],
+    toc: ["Trà dưỡng nhan là gì", "Thành phần thường gặp", "Công dụng thường được nhắc đến"],
     quickSummary: ["Là trà thảo mộc phối trộn nhiều nguyên liệu tự nhiên.", "Thường dùng trong routine chăm sóc sắc đẹp tại nhà.", "Không phải thuốc, không thay thế điều trị y tế."],
     sections: [
       { heading: "Trà dưỡng nhan là gì?", subheading: "Trà thảo mộc phối trộn, không phải thuốc", points: ["Là trà thảo mộc phối trộn nhiều nguyên liệu tự nhiên", "Phổ biến trong routine chăm sóc sắc đẹp tại nhà", "Không phải thuốc, không thay thế điều trị y tế"] },
       { heading: "Thành phần thường gặp", subheading: "Những nguyên liệu hay gặp trong một set", points: ["Kỷ tử, táo đỏ, hoa cúc", "Hoa hồng, cam thảo", "Một số set có thêm đẳng sâm, hoài sơn tùy thương hiệu"] },
-      { heading: "Công dụng được nhiều người chia sẻ", subheading: "Thư giãn, làm đẹp và thay đồ uống ngọt", points: ["Hỗ trợ thư giãn, dễ ngủ hơn", "Hỗ trợ routine làm đẹp da khi dùng đều", "Là lựa chọn thay thế đồ uống nhiều đường"] }
+      { heading: "Công dụng thường được nhắc đến", subheading: "Thư giãn, làm đẹp và thay đồ uống ngọt", points: ["Một ly ấm có thể giúp bạn thấy thư giãn", "Hay được nhắc đến trong chăm sóc da, nhưng chúng tôi chưa kiểm chứng", "Là lựa chọn thay thế đồ uống nhiều đường"] }
     ],
     faqs: [
       { question: "Trà dưỡng nhan có phải là thuốc không?", answer: "Không, đây là trà thảo mộc hỗ trợ routine hằng ngày, không thay thế thuốc hoặc điều trị y tế." },
-      { question: "Uống trà dưỡng nhan có tác dụng ngay không?", answer: "Thường cần duy trì đều một thời gian mới cảm nhận rõ, hiệu quả có thể khác nhau tùy cơ địa." },
+      { question: "Uống trà dưỡng nhan có tác dụng ngay không?", answer: "Không nên kỳ vọng tác dụng tức thì. Cảm nhận khác nhau tùy người, và trà không phải thuốc." },
       { question: "Trà dưỡng nhan có chứa caffeine không?", answer: "Đa phần các set thảo mộc phổ biến không có caffeine, nhưng nên kiểm tra thành phần cụ thể trên bao bì." }
     ],
     needs: ["dep-da", "ngu-ngon"],
@@ -443,7 +443,7 @@ export const posts: BlogPost[] = [
     description: "Những nhóm người nên thận trọng hoặc hỏi ý kiến chuyên môn trước khi dùng trà dưỡng nhan đều đặn.",
     category: "kien-thuc-duong-nhan",
     relatedSlugs: ["tra-duong-nhan-la-gi", "kien-thuc-tra-duong-nhan-thanh-phan-va-luu-y", "cach-pha-tra-duong-nhan-dung-chuan"],
-    intro: "Trà dưỡng nhan lành tính với đa số người dùng, nhưng một số nhóm nên thận trọng hoặc hỏi ý kiến chuyên môn trước khi dùng đều đặn.",
+    intro: "Trà dưỡng nhan phối nhiều loại thảo mộc nên không phải ai cũng hợp. Một số nhóm nên thận trọng hoặc hỏi ý kiến chuyên môn trước khi dùng đều đặn.",
     toc: ["Nhóm nên thận trọng", "Dấu hiệu nên ngừng uống", "Lưu ý khi mới bắt đầu"],
     bestFor: ["Người khỏe mạnh muốn thêm routine thư giãn nhẹ.", "Người muốn thay thế bớt đồ uống nhiều đường."],
     notFor: ["Phụ nữ mang thai hoặc cho con bú chưa hỏi ý kiến bác sĩ.", "Người có bệnh nền đang điều trị dài hạn."],
@@ -462,7 +462,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "cach-pha-tra-duong-nhan-dung-chuan",
-    title: "Cách pha trà dưỡng nhan đúng chuẩn để giữ trọn hương vị",
+    title: "Cách pha trà dưỡng nhan cơ bản để dễ uống",
     description: "Hướng dẫn cách pha trà dưỡng nhan cơ bản, nhiệt độ nước và thời gian hãm hợp lý để trà ngon và dễ uống hơn.",
     category: "tra-duong-nhan",
     relatedSlugs: ["6-cong-thuc-tra-duong-nhan-de-uong-moi-ngay", "tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau", "ai-khong-nen-uong-tra-duong-nhan"],

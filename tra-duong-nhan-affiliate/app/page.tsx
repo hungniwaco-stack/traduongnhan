@@ -5,8 +5,8 @@ import { ArticleCard, CategoryCard, ProductCard } from "@/components/CardSet";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Trà Dưỡng Nhan Chính Hãng — Đẹp Da, Thanh Lọc, Ngủ Ngon",
-  description: "Trà dưỡng nhan chính hãng: review thực tế, routine 21 ngày đẹp da và hướng dẫn chọn trà phù hợp cho người bận rộn.",
+  title: "Trà Dưỡng Nhan — Gợi ý chọn trà, cách pha và lịch uống",
+  description: "Gợi ý chọn trà dưỡng nhan, cách pha và lịch uống 21 ngày dễ duy trì cho người bận rộn.",
   path: "/"
 });
 
@@ -36,16 +36,16 @@ export default function HomePage() {
         <h2>Cam kết minh bạch</h2>
         <div className="grid grid-3">
           <article className="card trust-card">
-            <h3>Đánh giá thực tế</h3>
-            <p>Nội dung review tập trung vào trải nghiệm sử dụng và độ phù hợp theo nhu cầu.</p>
+            <h3>Nói rõ nguồn thông tin</h3>
+            <p>Thông tin sản phẩm lấy từ tên và ảnh của người bán. Công dụng người bán nêu chưa được chúng tôi kiểm chứng.</p>
           </article>
           <article className="card trust-card">
             <h3>Affiliate minh bạch</h3>
             <p>Một số liên kết là affiliate. Giá không đổi và chúng tôi luôn ưu tiên nội dung hữu ích.</p>
           </article>
           <article className="card trust-card">
-            <h3>Kiểm duyệt cập nhật</h3>
-            <p>Thông tin giá và link được rà soát định kỳ để hạn chế link lỗi hoặc sai ưu đãi.</p>
+            <h3>Giá tham khảo</h3>
+            <p>Giá và quà tặng trên sàn có thể đã thay đổi. Hãy kiểm tra trên Shopee trước khi đặt.</p>
           </article>
         </div>
       </section>
@@ -67,7 +67,7 @@ export default function HomePage() {
         <div className="grid grid-2">{posts.filter((p) => p.category === "routine-dep-da").map((p) => <ArticleCard key={p.slug} post={p} />)}</div>
       </section>
       <section className="section">
-        <h2>Top sản phẩm trà được gợi ý</h2>
+        <h2>Sản phẩm trà được gợi ý</h2>
         <div className="grid grid-2">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
         <p><Link href="/san-pham">Xem toàn bộ danh mục sản phẩm →</Link></p>
       </section>
@@ -97,15 +97,15 @@ export default function HomePage() {
         <div className="grid grid-3">
           <article className="card">
             <h3><Link href="/bai-viet/tra-duong-nhan-cho-nguoi-moi-nen-bat-dau-tu-dau">Cụm bắt đầu trà dưỡng nhan</Link></h3>
-            <p>Bắt đầu từ bài trụ cột, sau đó đi sang lịch uống và review sản phẩm phù hợp.</p>
+            <p>Bắt đầu từ bài trụ cột, sau đó đi sang lịch uống và gợi ý chọn sản phẩm.</p>
           </article>
           <article className="card">
             <h3><Link href="/bai-viet/thanh-loc-co-the-bang-tra-thao-moc-7-ngay">Cụm thanh lọc cơ thể 7 ngày</Link></h3>
-            <p>Tập trung thay đổi đồ uống hằng ngày, kết nối sang trà dễ uống và bài review ứng dụng thực tế.</p>
+            <p>Tập trung thay đổi đồ uống hằng ngày, kết nối sang các loại trà dễ uống.</p>
           </article>
           <article className="card">
             <h3><Link href="/bai-viet/kien-thuc-tra-duong-nhan-thanh-phan-va-luu-y">Cụm kiến thức dưỡng nhan</Link></h3>
-            <p>Nắm nền tảng chọn trà, rồi đi vào các bài review để chọn đúng sản phẩm theo nhu cầu.</p>
+            <p>Nắm nền tảng chọn trà, rồi đi vào các bài gợi ý để chọn sản phẩm theo nhu cầu.</p>
           </article>
         </div>
       </section>
